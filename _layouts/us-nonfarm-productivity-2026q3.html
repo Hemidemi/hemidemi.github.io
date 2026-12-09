@@ -1,0 +1,16 @@
+---
+layout: default
+---
+<article lang="ko" id="release-brief">
+{% assign story = content %}
+{% for source in page.sources %}
+  {% assign url = source | escape %}
+  {% capture href %}href="{{ url }}"{% endcapture %}
+  {% unless story contains href %}
+    {% capture link %}<a href="{{ url }}">{{ url }}</a>{% endcapture %}
+    {% assign story = story | replace: url, link %}
+  {% endunless %}
+{% endfor %}
+{% unless story contains '<h1' %}<h1>{{ page.title | escape }}</h1>{% endunless %}
+{{ story }}
+</article>
