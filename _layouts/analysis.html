@@ -1,0 +1,11 @@
+---
+layout: reader
+---
+<article class="story" id="release-brief">
+  <p class="meta"><span>{{ page.axis | escape }}</span>{% if page.kind %}<span>{{ page.kind | escape }}</span>{% endif %}</p>
+  <p class="date">최초 발행 <time datetime="{{ page.published_at | escape }}">{{ page.published_at | date: '%Y.%m.%d' }}</time>{% if page.updated_at %} · 수정 <time datetime="{{ page.updated_at | escape }}">{{ page.updated_at | date: '%Y.%m.%d' }}</time>{% endif %}</p>
+  {% unless content contains '<h1' %}<h1 id="{{ page.title | slugify | escape }}">{{ page.title | escape }}</h1>{% endunless %}
+  {{ content }}
+  {% if page.corrections %}<section class="changes" aria-label="정정 이력"><h2>Arche 자체 정정</h2>{% for change in page.corrections %}<p><time datetime="{{ change.at | escape }}">{{ change.at | date: '%Y.%m.%d' }}</time> · {{ change.note | escape }}</p>{% endfor %}</section>{% endif %}
+  <a class="more" href="{{ '/archive/' | relative_url }}">← 전체 분석으로</a>
+</article>

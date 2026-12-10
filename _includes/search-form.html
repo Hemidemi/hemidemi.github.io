@@ -1,0 +1,9 @@
+<form {% if include.archive %}id="archive-search"{% endif %} class="search" action="{{ '/archive/' | relative_url }}" method="get" role="search" aria-label="분석 글 검색">
+  <label class="slabel" for="q">글 검색</label>
+  <div class="search-row"><input id="q" name="q" type="search" placeholder="제목, 본문, 출처 기관명" enterkeyhint="search"><button type="submit">검색</button></div>
+  {% if include.archive %}<div id="filters" class="filters" hidden>
+    <label id="axis-label">주제 <select name="axis" id="axis"><option value="">모든 주제</option></select></label>
+    <label id="kind-label">글 종류 <select name="kind" id="kind"><option value="">모든 글 종류</option></select></label>
+    <button type="button" id="clear-filters" class="text-button" hidden>필터만 지우기</button>
+  </div>{% endif %}
+</form>

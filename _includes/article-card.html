@@ -1,0 +1,13 @@
+{% assign item = include.item %}
+<li class="card"{% if include.archive %} data-article data-axis="{{ item.axis | escape }}" data-kind="{{ item.kind | escape }}" data-orgs="{{ item.source_orgs | jsonify | escape }}"{% endif %}>
+  <p class="meta"><span>{{ item.axis | escape }}</span>{% if item.kind %}<span>{{ item.kind | escape }}</span>{% endif %}</p>
+  <h3><a class="card-title" href="{{ item.url | relative_url | escape }}">{{ item.title | escape }}</a></h3>
+  <p class="summary">{{ item.summary | escape }}</p>
+  {% if include.archive %}<p class="excerpt" hidden></p>{% endif %}
+  <p class="date">최초 발행 <time datetime="{{ item.published_at | escape }}">{{ item.published_at | date: '%Y.%m.%d' }}</time></p>
+  {% if include.archive %}
+    {%- comment -%}Take only the current body; linked sources and the change log are outside these boundaries. Expose plain text, never executable markup.{%- endcomment -%}
+    {%- assign source = item.content -%}
+    <template class="article-body">{% if source contains '<!-- arche:body -->' and source contains '<!-- arche:end -->' %}{{ source | split: '<!-- arche:body -->' | last | split: '<!-- arche:end -->' | first | markdownify | strip_html | strip | escape_once }}{% endif %}</template>
+  {% endif %}
+</li>

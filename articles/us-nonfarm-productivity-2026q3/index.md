@@ -2,6 +2,16 @@
 layout: us-nonfarm-productivity-2026q3
 title: "미국 노동생산성 상향, 주로 바뀐 건 생산량 추정이었다"
 permalink: /articles/us-nonfarm-productivity-2026q3/
+id: productivity
+type: analysis
+visibility: public
+status: published
+published_at: "2026-12-10T04:01:08+09:00"
+summary: "같은 분기의 생산량 추정이 높아지면서 노동생산성 증가율이 상향됐다."
+axis: "자본의 흐름"
+source_orgs:
+  - "미국 노동통계국(BLS) · U.S. Bureau of Labor Statistics"
+  - "로이터(Reuters) · 관련 보도"
 sources:
   - "https://www.bls.gov/news.release/archives/prod2_11052026.htm"
   - "https://www.bls.gov/news.release/archives/prod2_12082026.htm"
@@ -9,6 +19,8 @@ sources:
   - "https://www.reuters.com/business/us-third-quarter-worker-productivity-revised-sharply-higher-2026-12-08"
 ---
 # 미국 노동생산성 상향, 주로 바뀐 건 생산량 추정이었다
+
+<!-- arche:body -->
 
 ## 확인된 사실
 
@@ -29,9 +41,11 @@ sources:
 **발표본:** 2026-11-05 08:30 미국 동부시간 · USDL 26-1631 → 2026-12-08 08:30 미국 동부시간 · USDL 26-1763.[1][2]  
 **자료 확인 기준:** 2026-12-10 02:00 KST. BLS의 공개 계열은 수정판과의 대조에만 썼다.[3] Reuters 보도는 같은 BLS 발표를 다룬 기사로 연결했으며 독립적인 수치 증거로 세지 않았다.[4]
 
-## Sources
+<!-- arche:end -->
 
-[1] https://www.bls.gov/news.release/archives/prod2_11052026.htm — BLS: Productivity and Costs, 2026 Q3 (preliminary)
-[2] https://www.bls.gov/news.release/archives/prod2_12082026.htm — BLS: Productivity and Costs, 2026 Q3 (revised)
-[3] https://api.bls.gov/publicAPI/v2/timeseries/data/PRS85006092?startyear=2026&endyear=2026 — BLS Public Data API: PRS85006092
-[4] https://www.reuters.com/business/us-third-quarter-worker-productivity-revised-sharply-higher-2026-12-08 — Reuters: US third-quarter worker productivity revised sharply higher
+## 출처 {#sources}
+
+1. [미국 노동통계국(BLS) · 2026년 3분기 노동생산성 속보 (11월 5일)](https://www.bls.gov/news.release/archives/prod2_11052026.htm)
+2. [미국 노동통계국(BLS) · 같은 분기 수정판 (12월 8일)](https://www.bls.gov/news.release/archives/prod2_12082026.htm)
+3. [BLS 공개 계열 PRS85006092 · 수정치 대조](https://api.bls.gov/publicAPI/v2/timeseries/data/PRS85006092?startyear=2026&endyear=2026)
+4. [Reuters · 같은 BLS 발표에 대한 관련 보도](https://www.reuters.com/business/us-third-quarter-worker-productivity-revised-sharply-higher-2026-12-08)

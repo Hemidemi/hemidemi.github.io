@@ -1,0 +1,12 @@
+title: Arche
+lang: ko
+url: https://hemidemi.github.io
+baseurl: ""
+timezone: Asia/Seoul
+markdown: kramdown
+kramdown:
+  input: GFM
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock

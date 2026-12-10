@@ -1,0 +1,37 @@
+{%- comment -%}One public collection for the home and archive. Sort by the instant, not the spelling of its time zone.{%- endcomment -%}
+{%- assign candidates = site.pages | where: 'type', 'analysis' | where: 'status', 'published' | where: 'visibility', 'public' -%}
+{%- assign keys = '' | split: '' -%}
+{%- assign now = site.time | date: '%s' | plus: 0 -%}
+{%- for doc in candidates -%}
+  {%- assign section = doc.path | split: '/' | first -%}
+  {%- assign parts = doc.url | split: '/' -%}
+  {%- if section == 'articles' and parts[1] == 'articles' and doc.published_at and doc.published != false -%}
+    {%- assign instant = doc.published_at | date: '%s' | plus: 0 -%}
+    {%- if instant <= now -%}
+      {%- capture key -%}{{ instant | prepend: '000000000000' | slice: -12, 12 }}|{{ doc.url }}|{{ forloop.index0 }}{%- endcapture -%}
+      {%- assign keys = keys | push: key -%}
+    {%- endif -%}
+  {%- endif -%}
+{%- endfor -%}
+{%- assign keys = keys | sort | reverse -%}
+{%- assign entries = '' | split: '' -%}
+{%- for key in keys -%}
+  {%- assign n = key | split: '|' | last | plus: 0 -%}
+  {%- assign doc = candidates[n] -%}
+  {%- assign entries = entries | push: doc -%}
+{%- endfor -%}
+{% if include.mode == 'home' %}
+  {% assign feature = site.data.feature %}{% assign selected = nil %}
+  {% if entries.size > 1 and feature.permalink and feature.reason and feature.reason != empty %}{% assign selected = entries | where: 'url', feature.permalink | first %}{% endif %}
+  {% if selected %}
+  <aside class="feature" id="featured-analysis" aria-label="대표 분석"><span class="eyebrow">대표 분석</span><a href="{{ selected.url | relative_url | escape }}">{{ selected.title | escape }}</a><p>{{ feature.reason | escape }}</p></aside>
+  {% endif %}
+  <section class="recent" aria-labelledby="recent-title"><div class="section-head"><h2 id="recent-title">최근 분석</h2><span>최초 발행일순</span></div>
+  <ul class="cards">{% assign shown = 0 %}{% for doc in entries %}{% if selected and doc.url == selected.url %}{% continue %}{% endif %}
+    {% include article-card.html item=doc %}{% assign shown = shown | plus: 1 %}{% if shown == 3 %}{% break %}{% endif %}{% endfor %}</ul>
+  {% if entries.size > 3 %}<a class="more" href="{{ '/archive/' | relative_url }}">전체 분석 보기 →</a>{% endif %}</section>
+{% else %}
+  <p id="match-count" role="status" aria-live="polite">전체 {{ entries.size }}편</p>
+  <ul id="archive-results" class="cards">{% for doc in entries %}{% include article-card.html item=doc archive=true %}{% endfor %}</ul>
+  <div id="empty" class="empty" hidden><h2>일치하는 글이 없습니다.</h2><p>더 짧은 단어나 기관명으로 찾아보거나 필터를 풀어 보세요.</p><button id="clear-all" class="text-button" type="button">모든 글 보기 →</button></div>
+{% endif %}

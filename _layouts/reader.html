@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if page.url != '/' %}{{ page.title | escape }} · {% endif %}Arche</title>
+  <meta name="description" content="{{ page.summary | default: '공식 발표를 대조해 무엇이 달라졌는지 짚습니다.' | escape }}">
+  <link rel="canonical" href="{{ page.url | absolute_url | escape }}">
+  <link rel="stylesheet" href="{{ '/assets/reader.css' | relative_url }}">
+  {% if page.url == '/archive/' %}<script src="{{ '/assets/archive.js' | relative_url }}" defer></script>{% endif %}
+</head>
+<body>
+  <a class="skip" href="#main">본문으로</a>
+  <div class="shell">
+    <header class="sitebar">{% if page.url == '/' %}<h1 class="masthead">Arche</h1>{% else %}<a href="{{ '/' | relative_url }}" aria-label="Arche 홈"><span class="emblem" aria-hidden="true"></span>Arche</a>{% endif %}<nav aria-label="주 탐색"><a href="{{ '/archive/' | relative_url }}"{% if page.url == '/archive/' %} aria-current="page"{% endif %}>전체 분석 <span aria-hidden="true">→</span></a></nav></header>
+    <main id="main">{{ content }}</main>
+    <footer><a href="{{ '/' | relative_url }}">Arche</a><span>공식 자료에서 시작하는 분석</span></footer>
+  </div>
+</body>
+</html>
